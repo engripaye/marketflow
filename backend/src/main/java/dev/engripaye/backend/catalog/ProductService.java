@@ -1,9 +1,12 @@
 package dev.engripaye.backend.catalog;
 
+import dev.engripaye.backend.business.Business;
 import dev.engripaye.backend.business.BusinessRepository;
 import dev.engripaye.backend.business.TenantService;
+import dev.engripaye.backend.common.ConflictException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -12,4 +15,11 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final BusinessRepository businessRepository;
     private final TenantService tenantService;
+
+    @Transactional
+    public ProductDtos create(ProductDtos.Create request) {
+        Business business=tenantService.currentBusiness();
+        if (productRepository.existsByBusinessAndSku(business, request.sku().trim())) throw new ConflictException("SKU already exists in this business");
+
+    }
 }
