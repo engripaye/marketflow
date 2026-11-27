@@ -21,5 +21,7 @@ public class ProductService {
         Business business=tenantService.currentBusiness();
         if (productRepository.existsByBusinessAndSku(business, request.sku().trim())) throw new ConflictException("SKU already exists in this business");
 
+        Product product = productRepository.save(new Product(business, request.name().trim(), business, request.sku().trim(), request.description(), request.unitPrice(), request.reorderLevel())):
+
     }
 }
