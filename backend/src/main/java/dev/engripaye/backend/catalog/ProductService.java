@@ -65,5 +65,16 @@ public class ProductService {
 
     }
 
-
+    private ProductDtos.View view(Product product, InventoryItem inventoryItem){
+        return new ProductDtos.View(
+                product.getId(),
+                product.getName(),
+                product.getSku(),
+                product.getDescription(),
+                product.getUnitPrice(),
+                product.getReorderLevel(),
+                product.isActive(),
+                inventoryItem.getQuantity()
+        );
+    }
 }
