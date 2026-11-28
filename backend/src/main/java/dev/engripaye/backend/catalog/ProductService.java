@@ -23,6 +23,8 @@ public class ProductService {
 
         Product product = productRepository.save(new Product(business, request.name().trim(), request.sku().trim(), request.description(), request.unitPrice(), request.reorderLevel()));
 
+        InventoryItem item = inventory.save(new InventoryItem(product));
+        return view(product, item);
 
 
     }
