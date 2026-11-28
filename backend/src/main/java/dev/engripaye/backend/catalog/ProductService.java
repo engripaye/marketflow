@@ -5,6 +5,8 @@ import dev.engripaye.backend.business.BusinessRepository;
 import dev.engripaye.backend.business.TenantService;
 import dev.engripaye.backend.common.ConflictException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +28,11 @@ public class ProductService {
         InventoryItem item = inventory.save(new InventoryItem(product));
         return view(product, item);
 
+    }
 
+    @Transactional(readOnly = true)
+    public Page<ProductDtos.View> list (String query, Pageable page) {
+        Business business = tenantService.currentBusiness();
+        return productRepository.findByBusinessAndNameContainingIgnoreCase(business, query == null? "": query.trim(), page).map(this::view);
     }
 }
