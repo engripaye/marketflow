@@ -4,6 +4,7 @@ import dev.engripaye.backend.business.Business;
 import dev.engripaye.backend.business.BusinessRepository;
 import dev.engripaye.backend.business.TenantService;
 import dev.engripaye.backend.common.ConflictException;
+import dev.engripaye.backend.common.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -59,7 +60,10 @@ public class ProductService {
     }
 
     private ProductDtos.View view(Product product) {
-        return view (product, inventory.);
+        return view (product, inventory.findByProduct(product)
+                .orElseThrow(() -> new NotFoundException("Inventory item not found")));
 
     }
+
+
 }
