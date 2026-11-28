@@ -50,4 +50,11 @@ public class ProductService {
         product.update(request.name().trim(), request.sku().trim(), request.description(), request.unitPrice(), request.reorderLevel(), request.active());
         return view(product);
     }
+
+    public Product product(UUID id){
+        return productRepository.findByIdAndBusiness(id, tenantService.currentBusiness())
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+    }
+
 }
