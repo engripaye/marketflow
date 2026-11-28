@@ -18,6 +18,7 @@ public class ProductService {
 
     private final ProductRepository productRepository;
     private final BusinessRepository businessRepository;
+    private final InventoryRepository inventoryRepository;
     private final TenantService tenantService;
 
     @Transactional
@@ -57,4 +58,8 @@ public class ProductService {
 
     }
 
+    private ProductDtos.View view(Product product) {
+        return view (product, inventory.);
+
+    }
 }
