@@ -40,8 +40,14 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public ProductDtos.View get(UUID id){
-        return view (productRepository(id));
+        return view (product(id));
     }
 
-
+    @Transactional
+    public ProductDtos.View update(UUID id, ProductDtos.Update request) {
+        Product product = product(id);
+        if(!product.getSku().equals(request.sku().trim())) throw new ConflictException("SKU already exists in this business");
+        product.update(request.name().trim(), request.sku().trim(), request.description(), request.unitPrice(), request.reorderLevel(), request.active());
+        return view(product);
+    }
 }
