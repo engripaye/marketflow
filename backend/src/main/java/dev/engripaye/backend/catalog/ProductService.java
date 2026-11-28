@@ -10,6 +10,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Service
 @RequiredArgsConstructor
 public class ProductService {
@@ -35,4 +37,11 @@ public class ProductService {
         Business business = tenantService.currentBusiness();
         return productRepository.findByBusinessAndNameContainingIgnoreCase(business, query == null? "": query.trim(), page).map(this::view);
     }
+
+    @Transactional(readOnly = true)
+    public ProductDtos.View get(UUID id){
+        return view (productRepository(id));
+    }
+
+
 }
