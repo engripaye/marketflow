@@ -30,7 +30,7 @@ public class InventoryAdjustment {
     private AppUser performedBy;
 
     @Column(nullable = false)
-    private int data;
+    private int delta;
 
     @Column(nullable = false)
     private String reason;
@@ -42,4 +42,10 @@ public class InventoryAdjustment {
     private Instant createdAt =  Instant.now();
 
 
+    public InventoryAdjustment(Product product, int delta, String reason, int quantityAfter) {
+        this.product = product;
+        this.delta = delta;
+        this.reason = reason;
+        this.quantityAfter = quantityAfter;
+    }
 }
