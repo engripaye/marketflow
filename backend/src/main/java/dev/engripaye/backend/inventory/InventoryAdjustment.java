@@ -27,4 +27,10 @@ public class InventoryAdjustment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "performed_by", nullable = false)
     private AppUser performedBy;
+
+    @Column(nullable = false)
+    private int data;
+
+    @Column(nullable = false)
+    private String reason;
 }
