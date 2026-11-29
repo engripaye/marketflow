@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Getter
@@ -33,4 +34,12 @@ public class InventoryAdjustment {
 
     @Column(nullable = false)
     private String reason;
+
+    @Column(name = "quantity_after", nullable = false)
+    private int quantityAfter;
+
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt =  Instant.now();
+
+
 }
