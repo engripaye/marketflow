@@ -1,8 +1,10 @@
 package dev.engripaye.backend.inventory;
 
 import dev.engripaye.backend.business.TenantService;
+import dev.engripaye.backend.catalog.Product;
 import dev.engripaye.backend.catalog.ProductDtos;
 import dev.engripaye.backend.catalog.ProductService;
+import dev.engripaye.backend.common.ConflictException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +22,10 @@ public class InventoryService {
 
     @Transactional
     public ProductDtos.View adjust(UUID productId, InventoryDtos.Adjust adjust){
+        if(adjust.delta() == 0) throw new ConflictException("Stock adjustment cannot be zero");
+
+        Product product = productService.product(productId);
+
 
     }
 }
