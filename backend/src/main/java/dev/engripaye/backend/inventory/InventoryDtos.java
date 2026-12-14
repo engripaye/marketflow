@@ -8,5 +8,6 @@ public final class InventoryDtos {
     Integer delta, @NotBlank @Size(max = 300)
                         String reason){
 
+
     }
 }
