@@ -28,4 +28,11 @@ public class InventoryItem {
     private int quantity;
     @Column(nullable = false)
     private Instant updatedAt = Instant.now();
+    private InventoryItem(Product product){
+        this.product = product;
+    }
+    public void adjust(int delta){
+        quantity += delta;
+        updatedAt = Instant.now();
+    }
 }
